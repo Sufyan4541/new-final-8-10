@@ -247,7 +247,7 @@ if (req.body.location && Array.isArray(req.body.location.coordinates)) {
 
 
 
-
+    console.log("Incoming Property Data:", req.body);
     const property = await Property.create(req.body);
     
     // Populate agent information

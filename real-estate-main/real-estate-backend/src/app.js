@@ -4,13 +4,15 @@ const helmet = require('helmet');
 const morgan = require('morgan');
 const rateLimit = require('express-rate-limit');
 const path = require('path');
-const chatRoutes = require('./routes/chat');
+
 
 
 // Import routes - SIMPLIFIED
 const authRoutes = require('./routes/auth');
 const propertyRoutes = require('./routes/properties');
 const reviewRoutes = require('./routes/reviews');
+const chatRoutes = require('./routes/chat');
+const recommendationRoutes = require('./routes/recommendations');
 
 // Import middleware
 const { errorHandler, notFound } = require('./middleware/error');
@@ -88,8 +90,11 @@ console.log('Type of reviewRoutes:', typeof reviewRoutes);
 
 // API routes
 app.use('/api/auth', authRoutes);
+
+
 app.use('/api/properties', propertyRoutes);
 app.use('/api/reviews', reviewRoutes);
+app.use('/api/recommendations', recommendationRoutes);
 
 //adding chat routes
 app.use('/api/chat', chatRoutes);   
@@ -114,3 +119,10 @@ app.use(notFound);
 app.use(errorHandler);
 
 module.exports = app;
+
+
+
+
+
+
+
